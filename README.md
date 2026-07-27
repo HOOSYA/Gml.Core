@@ -30,7 +30,7 @@ Before using Gml.Core, ensure you have the following installed:
 
 1. **Clone the Repository**:
    ```bash
-   git clone --recursive https://github.com/Gml-Launcher/Gml.Core.git
+   git clone --recursive https://github.com/HOOSYA/Gml.Core.git
    cd Gml.Core
    ```
 

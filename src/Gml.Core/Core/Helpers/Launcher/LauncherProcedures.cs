@@ -18,7 +18,7 @@ namespace Gml.Core.Helpers.Launcher;
 
 public class LauncherProcedures : ILauncherProcedures
 {
-    private const string _launcherGitHub = "https://github.com/Gml-Launcher/Gml.Launcher";
+    private const string _launcherGitHub = "https://github.com/HOOSYA/Gml.Launcher";
 
     private readonly string[] _allowedVersions =
     [
@@ -181,7 +181,7 @@ public class LauncherProcedures : ILauncherProcedures
             projectPath = Path.Combine(_gmlManager.LauncherInfo.InstallationDirectory, "Launcher");
 
             var allowedVersions = await _githubService
-                .GetRepositoryTags("Gml-Launcher", "Gml.Launcher");
+                .GetRepositoryTags("HOOSYA", "Gml.Launcher");
 
             if (allowedVersions.All(c => c != version))
             {
@@ -207,7 +207,7 @@ public class LauncherProcedures : ILauncherProcedures
 
     public Task<IReadOnlyCollection<string>> GetVersions()
     {
-        return _githubService.GetRepositoryTags("Gml-Launcher", "Gml.Launcher");
+        return _githubService.GetRepositoryTags("HOOSYA", "Gml.Launcher");
     }
 
 
