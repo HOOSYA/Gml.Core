@@ -9,4 +9,5 @@ public class AuthUserHistoryDto
     public string? Address { get; set; }
     public string Protocol { get; set; }
     public string? Hwid { get; set; }
+    public string? LocalAddress { get; set; }
 }

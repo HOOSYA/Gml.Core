@@ -16,9 +16,10 @@ public interface IUserProcedures
         IPAddress? address,
         string? customUuid,
         string? hwid,
-        bool isSlim);
+        bool isSlim, string? localAddress = null);
 
-    Task RegisterAuth(IUser user, string device, string protocol, IPAddress? address, string? hwid);
+    Task RegisterAuth(IUser user, string device, string protocol, IPAddress? address, string? hwid,
+        string? localAddress = null);
 
     Task<IUser?> GetUserByUuid(string uuid);
     Task<IUser?> GetUserByName(string userName);

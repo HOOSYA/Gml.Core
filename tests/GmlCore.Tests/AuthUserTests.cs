@@ -118,7 +118,13 @@ public class AuthUserTests
         public List<IUser> UpdateUserCalls { get; } = new();
 
         public Task<IUser> GetAuthData(string login, string password, string device, string protocol,
-            IPAddress? address, string? customUuid, string? hwid, bool isSlim)
+            IPAddress? address, string? customUuid, string? hwid, bool isSlim, string? localAddress = null)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task RegisterAuth(IUser user, string device, string protocol, IPAddress? address, string? hwid,
+            string? localAddress = null)
         {
             throw new NotImplementedException();
         }

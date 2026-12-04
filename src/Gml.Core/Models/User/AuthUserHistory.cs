@@ -19,14 +19,19 @@ public class AuthUserHistory
     public string Protocol { get; set; }
     public string? Hwid { get; set; }
 
-    public static AuthUserHistory Create(string device, string protocol, string? hwid, string? address)
+    /// <summary>LAN addresses reported by the launcher, comma separated. Client supplied, not verified.</summary>
+    public string? LocalAddress { get; set; }
+
+    public static AuthUserHistory Create(string device, string protocol, string? hwid, string? address,
+        string? localAddress = null)
     {
         return new AuthUserHistory(DateTime.Now)
         {
             Device = device,
             Protocol = protocol,
             Address = address,
-            Hwid = hwid
+            Hwid = hwid,
+            LocalAddress = localAddress
         };
     }
 }

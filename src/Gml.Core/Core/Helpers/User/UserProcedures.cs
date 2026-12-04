@@ -42,7 +42,8 @@ public class UserProcedures : IUserProcedures
         IPAddress? address,
         string? customUuid,
         string? hwid,
-        bool isSlim)
+        bool isSlim,
+        string? localAddress = null)
     {
         var authUser = await _storage.GetUserAsync<AuthUser>(login, new JsonSerializerOptions
         {
@@ -52,7 +53,7 @@ public class UserProcedures : IUserProcedures
             Name = login
         };
 
-        AddAuthHistory(authUser, device, protocol, address, hwid);
+        AddAuthHistory(authUser, device, protocol, address, hwid, localAddress);
         authUser.Uuid = customUuid ?? UsernameToUuid(login);
         authUser.ExpiredDate = DateTime.Now + TimeSpan.FromDays(30);
         authUser.Manager = _gmlManager;
@@ -66,19 +67,20 @@ public class UserProcedures : IUserProcedures
     /// <summary>
     ///     Records an authorization that did not go through <see cref="GetAuthData" />, e.g. a sign-in by token.
     /// </summary>
-    public Task RegisterAuth(IUser user, string device, string protocol, IPAddress? address, string? hwid)
+    public Task RegisterAuth(IUser user, string device, string protocol, IPAddress? address, string? hwid,
+        string? localAddress = null)
     {
         if (user is not AuthUser authUser) return Task.CompletedTask;
 
-        AddAuthHistory(authUser, device, protocol, address, hwid);
+        AddAuthHistory(authUser, device, protocol, address, hwid, localAddress);
 
         return UpdateUser(authUser);
     }
 
     private static void AddAuthHistory(AuthUser user, string device, string protocol, IPAddress? address,
-        string? hwid)
+        string? hwid, string? localAddress)
     {
-        user.AuthHistory.Add(AuthUserHistory.Create(device, protocol, hwid, address?.ToString()));
+        user.AuthHistory.Add(AuthUserHistory.Create(device, protocol, hwid, address?.ToString(), localAddress));
 
         if (user.AuthHistory.Count > AuthHistoryLimit)
             user.AuthHistory.RemoveRange(0, user.AuthHistory.Count - AuthHistoryLimit);
