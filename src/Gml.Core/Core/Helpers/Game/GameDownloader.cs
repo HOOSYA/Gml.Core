@@ -101,11 +101,12 @@ public class GameDownloader
         foreach (var platform in _platforms)
         foreach (var architecture in _architectures)
         {
-            profile.ClientPath = Path.Combine(launcherInfo.InstallationDirectory, "game data", profile.Name);
-            profile.ReleativePath = Path.Combine("game data", profile.Name);
-            var sharedData = Path.Combine(launcherInfo.InstallationDirectory, "shared data");
+            // MAGCENT: keep the layout existing servers and launchers use (clients/<profile>, assets and runtime
+            // in the root). Upstream moved to "game data" / "shared data" without migrating data.
+            profile.ClientPath = Path.Combine(launcherInfo.InstallationDirectory, "clients", profile.Name);
+            profile.ReleativePath = Path.Combine("clients", profile.Name);
             var minecraftPath = new CustomMinecraftPath(
-                sharedData,
+                launcherInfo.InstallationDirectory,
                 profile.ClientPath,
                 platform,
                 architecture
@@ -556,7 +557,7 @@ public class GameDownloader
 
         var system = SystemService.GetPlatform();
         var javaName = system == "windows" ? "java.exe" : "java";
-        var javaDirectory = Path.Combine(_launcherInfo.InstallationDirectory, "temp", "JavaBuild");
+        var javaDirectory = Path.Combine(_launcherInfo.InstallationDirectory, "JavaBuild");
         var jdkPath = Path.Combine(javaDirectory, "jdk-22");
         var javaPath = Path.Combine(jdkPath, "jdk-22", "bin", javaName);
         if (!Directory.Exists(javaDirectory) || !File.Exists(javaPath))
