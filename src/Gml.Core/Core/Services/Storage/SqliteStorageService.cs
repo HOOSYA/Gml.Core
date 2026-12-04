@@ -146,8 +146,8 @@ public class SqliteStorageService : IStorageService
         IEnumerable<T> users = (await _database
                 .Table<UserStorageItem>()
                 .Where(c => c.Login.ToLower().Contains(findName.ToLower()))
-                .Take(take)
                 .Skip(offset)
+                .Take(take)
                 .ToListAsync())
             .Select(x => JsonSerializer.Deserialize<T>(x.Value, jsonSerializerOptions))
             .Where(x => x != null)!;

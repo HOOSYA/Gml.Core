@@ -18,6 +18,8 @@ public interface IUserProcedures
         string? hwid,
         bool isSlim);
 
+    Task RegisterAuth(IUser user, string device, string protocol, IPAddress? address, string? hwid);
+
     Task<IUser?> GetUserByUuid(string uuid);
     Task<IUser?> GetUserByName(string userName);
     Task<IUser?> GetUserBySkinGuid(string guid);

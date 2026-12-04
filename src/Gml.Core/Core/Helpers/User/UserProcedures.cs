@@ -33,6 +33,8 @@ public class UserProcedures : IUserProcedures
         _gmlManager = gmlManager;
     }
 
+    private const int AuthHistoryLimit = 50;
+
     public async Task<IUser> GetAuthData(string login,
         string password,
         string device,
@@ -50,7 +52,7 @@ public class UserProcedures : IUserProcedures
             Name = login
         };
 
-        authUser.AuthHistory.Add(AuthUserHistory.Create(device, protocol, hwid, address?.ToString()));
+        AddAuthHistory(authUser, device, protocol, address, hwid);
         authUser.Uuid = customUuid ?? UsernameToUuid(login);
         authUser.ExpiredDate = DateTime.Now + TimeSpan.FromDays(30);
         authUser.Manager = _gmlManager;
@@ -59,6 +61,27 @@ public class UserProcedures : IUserProcedures
         await _storage.SetUserAsync(login, authUser.Uuid, authUser);
 
         return authUser;
+    }
+
+    /// <summary>
+    ///     Records an authorization that did not go through <see cref="GetAuthData" />, e.g. a sign-in by token.
+    /// </summary>
+    public Task RegisterAuth(IUser user, string device, string protocol, IPAddress? address, string? hwid)
+    {
+        if (user is not AuthUser authUser) return Task.CompletedTask;
+
+        AddAuthHistory(authUser, device, protocol, address, hwid);
+
+        return UpdateUser(authUser);
+    }
+
+    private static void AddAuthHistory(AuthUser user, string device, string protocol, IPAddress? address,
+        string? hwid)
+    {
+        user.AuthHistory.Add(AuthUserHistory.Create(device, protocol, hwid, address?.ToString()));
+
+        if (user.AuthHistory.Count > AuthHistoryLimit)
+            user.AuthHistory.RemoveRange(0, user.AuthHistory.Count - AuthHistoryLimit);
     }
 
     public async Task<IUser?> GetUserByUuid(string uuid)
