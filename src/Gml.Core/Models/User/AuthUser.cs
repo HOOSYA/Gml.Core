@@ -13,7 +13,8 @@ public class AuthUser : User
     {
         if (isPermanent)
         {
-            var hwids = AuthHistory.Select(c => c.Hwid).Distinct();
+            // an entry without HWID must not turn into an empty ban record
+            var hwids = AuthHistory.Select(c => c.Hwid).Where(c => !string.IsNullOrWhiteSpace(c)).Distinct();
 
             await Manager.Users.BlockHardware(hwids);
         }
