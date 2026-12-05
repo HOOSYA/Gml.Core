@@ -333,9 +333,22 @@ public class FileStorageProcedures : IFileStorageProcedures
 
         if (!fileInfo.Directory!.Exists) fileInfo.Directory.Create();
 
-        using (var fileStream = File.Create(filePath))
+        // The target may be being served right now (launcher publication): writing into it fails with
+        // IOException on a busy file and gives downloaders a half written one. Write aside, then swap.
+        var temporaryPath = $"{filePath}.{Guid.NewGuid():N}.tmp";
+
+        try
         {
-            await input.CopyToAsync(fileStream);
+            using (var fileStream = File.Create(temporaryPath))
+            {
+                await input.CopyToAsync(fileStream);
+            }
+
+            File.Move(temporaryPath, filePath, true);
+        }
+        finally
+        {
+            if (File.Exists(temporaryPath)) File.Delete(temporaryPath);
         }
     }
 

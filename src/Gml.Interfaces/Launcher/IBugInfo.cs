@@ -16,4 +16,10 @@ public interface IBugInfo
     public string? OsVersion { get; set; }
     public string? OsIdentifier { get; set; }
     ProjectType ProjectType { get; set; }
+    /// <summary>Sentry level of the event: fatal, error, warning, info.</summary>
+    string? Level { get; set; }
+    /// <summary>Version of the application which sent the report.</summary>
+    string? Release { get; set; }
+    /// <summary>Anything else about the device and the user which the sender attached.</summary>
+    Dictionary<string, string>? Details { get; set; }
 }

@@ -40,7 +40,7 @@ public class NotificationProcedures(IStorageService storage) : INotificationProc
         {
             Message = message,
             Details = details,
-            Type = NotificationType.Info,
+            Type = type,
             Date = DateTimeOffset.Now
         };
 
